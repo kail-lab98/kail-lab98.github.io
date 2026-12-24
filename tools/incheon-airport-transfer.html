@@ -455,7 +455,7 @@
     var asPer = isT2 ? dest.allstop.perT2 : dest.allstop.perT1;
     var asTime = isT2 ? dest.allstop.t2 : dest.allstop.t1;
     opts.allstop = {
-      name: 'AREX 一般列車' + (state.dest === 'hongdae' ? '' : '＋地下鉄'),
+      name: 'AREX 一般列車' + ((state.dest === 'myeongdong' || state.dest === 'gangnam') ? '＋地下鉄' : ''),
       perLow: asPer, perHigh: asPer, totalLow: asPer * people, totalHigh: asPer * people,
       time: asTime, note: dest.allstop.transfer
     };
@@ -500,7 +500,7 @@
       if (opts[k].totalLow < opts[cheapest].totalLow || (opts[k].totalLow === opts[cheapest].totalLow && opts[k].time < opts[cheapest].time)) cheapest = k;
       if (opts[k].time < opts[fastest].time || (opts[k].time === opts[fastest].time && opts[k].totalLow < opts[fastest].totalLow)) fastest = k;
     });
-    var easiest = opts.taxi.totalLow <= opts.intl.totalLow ? 'taxi' : 'intl';
+    var easiest = people > TAXI_CAPACITY ? 'intl' : (opts.taxi.totalLow <= opts.intl.totalLow ? 'taxi' : 'intl');
     opts[cheapest].badge = '最安';
     opts[fastest].badge = opts[fastest].badge ? opts[fastest].badge + '・最速' : '最速';
     opts[easiest].badge = opts[easiest].badge ? opts[easiest].badge + '・荷物ラク' : '荷物ラク';
@@ -585,7 +585,7 @@
     ]);
     fillCard('allstop', r, [
       (state.dest === 'hongdae' ? '弘大入口駅に直通で停車（乗り換えなし）。' : dest.allstop.transfer + '。'),
-      '運賃：' + won(state.dest === 'hongdae' ? (isT2 ? dest.allstop.perT2 : dest.allstop.perT1) : dest.allstop.perT1) + '（T1）／' + won(dest.allstop.perT2) + '（T2）＋地下鉄込みの合計。' + pctWon(isT2 ? dest.allstop.perT2 : dest.allstop.perT1, rate) + '。',
+      '運賃：' + (state.dest === 'seoul' ? '₩4,750（T1）／₩5,350（T2）' : (state.dest === 'hongdae' ? '₩4,650（T1）／₩5,250（T2）' : '₩' + dest.allstop.perT1.toLocaleString('en-US') + '（T1）／₩' + dest.allstop.perT2.toLocaleString('en-US') + '（T2）' + ((state.dest === 'myeongdong' || state.dest === 'gangnam') ? '（地下鉄込み）' : ''))) + '。' + pctWon(isT2 ? dest.allstop.perT2 : dest.allstop.perT1, rate) + '。',
       '交通カード（T-money）でタッチして乗車。1回用切符は+₩100。',
       '日中は約8〜12分間隔。弘大入口・孔徳・金浦空港などに停車。'
     ]);
