@@ -263,6 +263,26 @@ td small { color: var(--muted); }
 
 .band-table tr.is-current td { background: var(--accent-soft); font-weight: 800; }
 
+/* Affiliate CTA (Klook, PR) */
+.aff-pr { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin: 0 0 8px; line-height: 1.7; background: var(--bg); }
+.aff-box { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent2); border-radius: var(--radius); padding: 13px 16px; margin: 18px 0 22px; box-shadow: var(--shadow); }
+.aff-box .aff-title { font-size: .95rem; font-weight: 800; margin: 0 0 4px; line-height: 1.55; }
+.aff-box .aff-desc { font-size: .82rem; color: var(--muted); margin: 0 0 10px; line-height: 1.7; }
+.aff-box .aff-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.aff-btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: .84rem; padding: 8px 15px; border-radius: 999px; background: var(--accent); color: #fff; line-height: 1.5; }
+.aff-btn:hover { color: #fff; opacity: .9; }
+.aff-btn.sub { background: transparent; color: var(--accent2); border: 1px solid var(--accent2); }
+.aff-btn.sub:hover { color: var(--accent2); opacity: .85; }
+.aff-grid { display: grid; gap: 12px; }
+@media (min-width: 720px) { .aff-grid { grid-template-columns: repeat(2, 1fr); } }
+.aff-card { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 15px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
+.aff-card:hover { border-color: var(--accent); color: var(--ink); }
+.aff-card .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+.aff-card .name { display: block; font-weight: 800; font-size: .92rem; line-height: 1.5; }
+.aff-card .sub { display: block; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+.aff-card .go { display: block; margin-top: 2px; font-size: .78rem; font-weight: 700; color: var(--accent2); }
+.aff-note { font-size: .72rem; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+
 /* Paid PDF promo card (Gumroad) */
 .promo-card { align-items: center; }
 .promo-card .promo-cover { flex: none; width: 260px; max-width: 42%; border-radius: 10px; border: 1px solid var(--line); }
