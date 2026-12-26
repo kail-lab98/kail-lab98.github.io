@@ -262,3 +262,12 @@ td small { color: var(--muted); }
 .compare-table td small { display: block; color: var(--muted); font-size: .72rem; }
 
 .band-table tr.is-current td { background: var(--accent-soft); font-weight: 800; }
+
+/* Paid PDF promo card (Gumroad) */
+.promo-card { align-items: center; }
+.promo-card .promo-cover { flex: none; width: 260px; max-width: 42%; border-radius: 10px; border: 1px solid var(--line); }
+.promo-card .price { display: inline-block; font-weight: 800; font-size: .92rem; color: var(--accent); margin-right: 12px; }
+@media (max-width: 560px) {
+  .promo-card { flex-direction: column; align-items: stretch; }
+  .promo-card .promo-cover { width: 100%; max-width: 100%; }
+}
