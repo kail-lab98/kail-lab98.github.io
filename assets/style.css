@@ -291,3 +291,19 @@ td small { color: var(--muted); }
   .promo-card { flex-direction: column; align-items: stretch; }
   .promo-card .promo-cover { width: 100%; max-width: 100%; }
 }
+
+/* Conversion CTA: paid kit card (Gumroad) + 44px tap targets */
+.promo-box { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 16px 12px; margin: 18px 0 22px; box-shadow: var(--shadow); }
+.promo-box .promo-label { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .06em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 9px; margin: 0 0 8px; line-height: 1.7; }
+.promo-box .promo-title { font-size: 1rem; font-weight: 800; margin: 0 0 4px; line-height: 1.55; }
+.promo-box .promo-desc { font-size: .84rem; color: var(--muted); margin: 0 0 10px; line-height: 1.7; }
+.promo-box .promo-desc strong { color: var(--ink); }
+.promo-box .promo-points { margin: 0 0 12px; padding-left: 1.2em; font-size: .84rem; line-height: 1.7; }
+.promo-box .promo-points li { margin-bottom: 2px; }
+.promo-box .promo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.promo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: .9rem; line-height: 1.4; text-decoration: none; }
+.promo-btn:hover { color: #fff; opacity: .9; }
+.aff-btn.tap, .btn.tap { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 560px) {
+  .promo-box .promo-actions .promo-btn, .aff-box .aff-btns .aff-btn.tap { width: 100%; }
+}
